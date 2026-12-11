@@ -2,7 +2,7 @@ import telebot
 from telebot import types
 
 TOKEN = '8685417355:AAHMP8OFxrzEbq_tFH5tP1FQYg-P01R8TZI'
-WEBSITE_URL = 'https://sevensrays.github.io/industrial-internship/'  # Підстав сюди своє посилання на сайт
+WEBSITE_URL = 'https://sevensrays.github.io/industrial-internship/'
 
 bot = telebot.TeleBot(TOKEN)
 
@@ -45,7 +45,7 @@ def handle_text(message):
         bot.send_message(
             message.chat.id,
             "📍 Локація: м. Львів (дистанційна розробка по всій Україні)\n"
-            "👨‍💻 Керівник проєктів: ФОП Насібов\n"
+            "👨‍💻 Керівники проєктів: Брати Насібов\n"
             "✉️ Email: devstudio.practice@example.com"
         )
     elif message.text == "🌐 Перейти на сайт":
