@@ -2,7 +2,17 @@ import telebot
 from telebot import types
 
 TOKEN = '8685417355:AAHMP8OFxrzEbq_tFH5tP1FQYg-P01R8TZI'
+WEBSITE_URL = 'https://sevensrays.github.io/industrial-internship/'  # Підстав сюди своє посилання на сайт
+
 bot = telebot.TeleBot(TOKEN)
+
+
+def get_site_markup():
+    markup = types.InlineKeyboardMarkup()
+    btn_site = types.InlineKeyboardButton(text="🌐 Відкрити сайт", url=WEBSITE_URL)
+    markup.add(btn_site)
+    return markup
+
 
 @bot.message_handler(commands=['start'])
 def start(message):
@@ -14,9 +24,11 @@ def start(message):
 
     bot.send_message(
         message.chat.id,
-        f"Вітаємо, {message.from_user.first_name}! Це офіційний бот студії розробки ПЗ.\nОберіть потрібний розділ у меню нижче:",
+        f"Вітаємо, {message.from_user.first_name}! Це офіційний бот студії розробки ПЗ.\n"
+        "Оберіть потрібний розділ у меню нижче:",
         reply_markup=markup
     )
+
 
 @bot.message_handler(content_types=['text'])
 def handle_text(message):
@@ -33,19 +45,21 @@ def handle_text(message):
         bot.send_message(
             message.chat.id,
             "📍 Локація: м. Львів (дистанційна розробка по всій Україні)\n"
-            "👨‍💻 Керівник проєктів: Насібов Ф.Ф. та Насібов М.Ф.\n"
+            "👨‍💻 Керівник проєктів: ФОП Насібов\n"
             "✉️ Email: devstudio.practice@example.com"
         )
     elif message.text == "🌐 Перейти на сайт":
         bot.send_message(
             message.chat.id,
-            "Залишити детальну заявку можна на нашому вебсайті або просто напишіть ваше запитання сюди."
+            "Натисніть кнопку нижче, щоб перейти на вебсайт:",
+            reply_markup=get_site_markup()
         )
     else:
         bot.send_message(
             message.chat.id,
             "Дякуємо за звернення! Менеджер отримав ваше повідомлення і зв'яжеться з вами найближчим часом."
         )
+
 
 if __name__ == '__main__':
     print("Бот запущений...")
