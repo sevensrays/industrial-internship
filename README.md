@@ -1,0 +1,2 @@
+# industrial-internship
+виробнича практика
