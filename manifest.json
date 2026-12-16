@@ -8,7 +8,7 @@
   "description": "Вебзастосунок для замовлення послуг розробки програмного забезпечення",
   "icons": [
     {
-      "src": "icon-512.jpg",
+      "src": "icon-512.jpeg",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
